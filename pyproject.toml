@@ -1,0 +1,35 @@
+[project]
+name = "omnara-utils"
+version = "0.1.0"
+description = "Read-only command line tools for Omnara: export agents and projects to disk"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+dependencies = ["httpx>=0.27,<1", "pyyaml>=6"]
+
+[project.scripts]
+omnara-export = "omnara_utils.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/omnara_utils"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
